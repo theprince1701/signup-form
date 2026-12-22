@@ -3,18 +3,67 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sign Up</title>
+  <title>Sign up | Thousand Islands Pharmacy</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <meta name="theme-color" content="#00643C">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    /* Guardian brand guide v3.0 (Drive: Store Brand Assets/Logos & Brand Guide) */
+    :root {
+      --gdn-green: #00643C;
+      --gdn-green-dark: #004d2e;
+      --gdn-red: #EE3124;
+      --gdn-dark-grey: #474C55;
+      --gdn-medium-grey: #63656A;
+      --gdn-light-grey: #F7F6F5;
+      --bs-body-font-family: "PT Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      --bs-body-color: var(--gdn-dark-grey);
+      --bs-secondary-color: var(--gdn-medium-grey);
+      --bs-body-bg: var(--gdn-light-grey);
+      --bs-link-color-rgb: 0, 100, 60;
+    }
+    body { min-height: 100vh; }
+    h1, .form-label, .btn { font-weight: 700; }
+    h1 { color: var(--gdn-green); }
+
+    /* Primary logo sits on its green rectangle; the band gives it the required clear space. */
+    .brand-band { background: var(--gdn-green); padding: 1.75rem 1.5rem; text-align: center; }
+    .brand-band img { width: 100%; max-width: 260px; height: auto; display: block; margin: 0 auto; }
+
+    .card { border: 0; border-radius: .75rem; overflow: hidden; box-shadow: 0 .5rem 1.5rem rgba(71, 76, 85, .12); }
+
+    .btn-brand {
+      --bs-btn-color: #fff; --bs-btn-bg: var(--gdn-green); --bs-btn-border-color: var(--gdn-green);
+      --bs-btn-hover-color: #fff; --bs-btn-hover-bg: var(--gdn-green-dark); --bs-btn-hover-border-color: var(--gdn-green-dark);
+      --bs-btn-active-color: #fff; --bs-btn-active-bg: var(--gdn-green-dark); --bs-btn-active-border-color: var(--gdn-green-dark);
+      --bs-btn-disabled-color: #fff; --bs-btn-disabled-bg: var(--gdn-green); --bs-btn-disabled-border-color: var(--gdn-green);
+      --bs-btn-focus-shadow-rgb: 0, 100, 60;
+      padding: .7rem 1rem; font-size: 1.05rem;
+    }
+    .form-control:focus, .form-check-input:focus { border-color: var(--gdn-green); box-shadow: 0 0 0 .25rem rgba(0, 100, 60, .2); }
+    .form-check-input:checked { background-color: var(--gdn-green); border-color: var(--gdn-green); }
+    .was-validated .form-check-input:valid:checked { background-color: var(--gdn-green); }
+    .was-validated .form-check-input:valid ~ .form-check-label { color: inherit; }
+
+    .slogan { color: var(--gdn-medium-grey); font-size: .9rem; }
+    .slogan::before { content: ""; display: block; width: 2.5rem; height: 3px; background: var(--gdn-red); margin: 0 auto .6rem; }
+  </style>
 </head>
-<body class="bg-body-tertiary">
-  <main class="container py-5">
+<body>
+  <main class="container py-4 py-md-5">
     <div class="row justify-content-center">
       <div class="col-12 col-sm-10 col-md-7 col-lg-5">
-        <div class="card shadow-sm border-0">
+        <div class="card">
+          <div class="brand-band">
+            <img src="assets/guardian-logo.png" width="800" height="199" alt="Guardian">
+          </div>
           <div class="card-body p-4 p-md-5">
-            <h1 class="h3 mb-1">Sign up</h1>
-            <p class="text-body-secondary mb-4">Tell us how to reach you.</p>
+            <h1 class="h3 mb-1">Thousand Islands Pharmacy</h1>
+            <p class="text-body-secondary mb-4">Sign up to hear about news and offers from your local pharmacy in Gananoque.</p>
 
             <form id="signup" class="needs-validation" novalidate>
               <div class="mb-3">
@@ -44,7 +93,7 @@
                 <div class="invalid-feedback">Please tick the box so we can contact you.</div>
               </div>
 
-              <button type="submit" class="btn btn-primary w-100" id="submitBtn">Submit</button>
+              <button type="submit" class="btn btn-brand w-100" id="submitBtn">Sign up</button>
               <p class="small text-body-secondary mt-3 mb-0">Your details are stored securely, used only to contact you, and never sold or shared.</p>
             </form>
 
@@ -56,6 +105,7 @@
             </div>
           </div>
         </div>
+        <p class="slogan text-center mt-4 mb-0">Feeling better starts here<sup>®</sup></p>
       </div>
     </div>
   </main>

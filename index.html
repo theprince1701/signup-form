@@ -49,7 +49,7 @@
             </form>
 
             <div id="thanks" class="alert alert-success mt-4 mb-0 d-none" role="status">
-              Thanks! We've received your details.
+              Thanks! We've received your details. Taking you to our website…
             </div>
             <div id="error" class="alert alert-danger mt-4 mb-0 d-none" role="alert">
               Sorry, something went wrong and your details weren't saved. Please try again.
@@ -75,6 +75,7 @@
     });
     const db = getFirestore(app);
 
+    const REDIRECT_TO = "https://thousandislandspharmacy.com/";
     const $ = (id) => document.getElementById(id);
     const form = $("signup");
 
@@ -96,13 +97,11 @@
           consentText: $("consentText").textContent.trim(),  // CASL: keep the exact wording they agreed to
           createdAt: serverTimestamp(),
         });
-        form.reset();
-        form.classList.remove("was-validated");
         $("thanks").classList.remove("d-none");
+        window.location.assign(REDIRECT_TO);   // saved: go to the pharmacy's website
       } catch (err) {
         console.error(err);
         $("error").classList.remove("d-none");
-      } finally {
         $("submitBtn").disabled = false;
       }
     });

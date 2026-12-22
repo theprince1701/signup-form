@@ -19,28 +19,40 @@
             <form id="signup" class="needs-validation" novalidate>
               <div class="mb-3">
                 <label for="name" class="form-label">Name</label>
-                <input type="text" class="form-control" id="name" name="name" autocomplete="name" required>
+                <input type="text" class="form-control" id="name" name="name" autocomplete="name"
+                       maxlength="100" required>
                 <div class="invalid-feedback">Please enter your name.</div>
               </div>
 
               <div class="mb-3">
                 <label for="email" class="form-label">Email</label>
-                <input type="email" class="form-control" id="email" name="email" autocomplete="email" required>
+                <input type="email" class="form-control" id="email" name="email" autocomplete="email"
+                       maxlength="254" required>
                 <div class="invalid-feedback">Please enter a valid email address.</div>
               </div>
 
-              <div class="mb-4">
+              <div class="mb-3">
                 <label for="phone" class="form-label">Phone number</label>
                 <input type="tel" class="form-control" id="phone" name="phone" autocomplete="tel"
-                       placeholder="(555) 555-5555" pattern="^\+?[0-9\s().\-]{10,20}$" required>
+                       placeholder="(555) 555-5555" pattern="^\+?[0-9 ().\-]{10,20}$" required>
                 <div class="invalid-feedback">Please enter a valid phone number.</div>
               </div>
 
-              <button type="submit" class="btn btn-primary w-100">Submit</button>
+              <div class="form-check mb-4">
+                <input class="form-check-input" type="checkbox" id="consent" required>
+                <label class="form-check-label small" for="consent" id="consentText">Yes, Thousand Islands Pharmacy may contact me by text message and email with news and offers. I can unsubscribe at any time by replying STOP or emailing the pharmacy.</label>
+                <div class="invalid-feedback">Please tick the box so we can contact you.</div>
+              </div>
+
+              <button type="submit" class="btn btn-primary w-100" id="submitBtn">Submit</button>
+              <p class="small text-body-secondary mt-3 mb-0">Your details are stored securely, used only to contact you, and never sold or shared.</p>
             </form>
 
             <div id="thanks" class="alert alert-success mt-4 mb-0 d-none" role="status">
               Thanks! We've received your details.
+            </div>
+            <div id="error" class="alert alert-danger mt-4 mb-0 d-none" role="alert">
+              Sorry, something went wrong and your details weren't saved. Please try again.
             </div>
           </div>
         </div>
@@ -48,18 +60,51 @@
     </div>
   </main>
 
-  <script>
-    const form = document.getElementById('signup');
-    form.addEventListener('submit', (event) => {
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+    // Public by design: this only identifies the Firebase project. Firestore's
+    // security rules (firestore.rules in the Rufus repo) allow this page to add
+    // a sign-up and nothing else — it can't read, change or delete any data.
+    const app = initializeApp({
+      apiKey: "AIzaSyCehzhcexQF-kymk0KjlB-67xQb-0Kyqoo",
+      authDomain: "rufus-6760c.firebaseapp.com",
+      projectId: "rufus-6760c",
+      appId: "1:475225593428:web:b58cde650f8bfd1f837fc1",
+    });
+    const db = getFirestore(app);
+
+    const $ = (id) => document.getElementById(id);
+    const form = $("signup");
+
+    form.addEventListener("submit", async (event) => {
       event.preventDefault();
+      $("thanks").classList.add("d-none");
+      $("error").classList.add("d-none");
       if (!form.checkValidity()) {
-        form.classList.add('was-validated');
+        form.classList.add("was-validated");
         return;
       }
-      // No backend yet: this page only validates. Hook up a form service or API here to store submissions.
-      form.reset();
-      form.classList.remove('was-validated');
-      document.getElementById('thanks').classList.remove('d-none');
+      $("submitBtn").disabled = true;
+      try {
+        await addDoc(collection(db, "signups"), {
+          name: $("name").value.trim(),
+          email: $("email").value.trim().toLowerCase(),
+          phone: $("phone").value.trim(),
+          consent: true,
+          consentText: $("consentText").textContent.trim(),  // CASL: keep the exact wording they agreed to
+          createdAt: serverTimestamp(),
+        });
+        form.reset();
+        form.classList.remove("was-validated");
+        $("thanks").classList.remove("d-none");
+      } catch (err) {
+        console.error(err);
+        $("error").classList.remove("d-none");
+      } finally {
+        $("submitBtn").disabled = false;
+      }
     });
   </script>
 </body>
